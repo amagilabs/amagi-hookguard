@@ -90,7 +90,7 @@ def test_scope_paths(tmp_path, isolated_home):
 
 # ------------------------------------------------------------- doctor
 
-def test_doctor_passes_on_a_good_install(tmp_path):
+def test_doctor_passes_on_a_good_install(tmp_path, patient_selftest):
     path = tmp_path / "settings.json"
     settings.install(path, PY_HOOK)
     sections = doctor.run_doctor(str(tmp_path), [str(path)], execute=True)

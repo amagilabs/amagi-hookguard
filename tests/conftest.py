@@ -5,6 +5,7 @@ import sys
 
 import pytest
 
+from amagi_hookguard import doctor
 from amagi_hookguard.config import Config
 
 
@@ -17,6 +18,17 @@ def isolated_home(tmp_path, monkeypatch):
     monkeypatch.setenv("AMAGI_HOOKGUARD_AUDIT", str(tmp_path / "audit.jsonl"))
     monkeypatch.delenv("CLAUDE_PROJECT_DIR", raising=False)
     return home
+
+
+@pytest.fixture
+def patient_selftest(monkeypatch):
+    """Give doctor's hook subprocesses room on a loaded machine.
+
+    A cold Python start can pass the 15s limit when the CPU is saturated. Tests
+    that expect a healthy install check the hook's answers, not its speed.
+    """
+    real = doctor._run_hook
+    monkeypatch.setattr(doctor, "_run_hook", lambda command, event, env, cwd, timeout: real(command, event, env, cwd, 120.0))
 
 
 @pytest.fixture

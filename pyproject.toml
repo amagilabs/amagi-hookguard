@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "amagi-hookguard"
-version = "0.1.0"
+version = "0.1.1"
 description = "Tested Claude Code PreToolUse/PostToolUse hooks: block destructive shell commands, secret-file reads and force pushes to main, keep a local audit log, and check your settings.json hook wiring with `doctor`."
 readme = "README.md"
 license = { text = "MIT" }

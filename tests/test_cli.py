@@ -49,7 +49,7 @@ def test_rules_lists_every_rule(capsys):
     assert "rm-critical-path" in out and "git-force-push-protected" in out and "secret-file-read" in out
 
 
-def test_install_doctor_uninstall_round_trip(tmp_path, capsys):
+def test_install_doctor_uninstall_round_trip(tmp_path, capsys, patient_selftest):
     path = tmp_path / "settings.json"
     assert main(["install", "--settings", str(path), "--absolute"]) == 0
     assert "Wired hookguard" in capsys.readouterr().out
